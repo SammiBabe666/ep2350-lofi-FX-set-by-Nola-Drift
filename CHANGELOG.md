@@ -2,6 +2,14 @@
 
 All notable changes to this collection. Format based on Keep a Changelog; versions follow SemVer.
 
+## [1.0.1] — 2026-12-01
+
+### Sample changes
+- **Digital Decay · Digital Glitch** replaced: it's now a single crunchy electronic hit (a crushed, driven FM zap diving into a growl) instead of a 120 BPM glitch phrase. Same slot, length, format and file size, so storage use is unchanged.
+
+### FX changes
+- None.
+
 ## [1.0.0] — 2026-12-01 — Initial release
 
 ### Added

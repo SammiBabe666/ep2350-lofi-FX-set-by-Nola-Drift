@@ -243,26 +243,22 @@ def crush(x, bits, hold):
     return np.round(y * q) / q
 
 
-def digital_glitch(sr=DD_SR):
-    step = int(sr * 60 / 120 / 4)                    # 16th notes at 120 BPM
-    t = t_axis(step / sr, sr)
-    chunks = [
-        crush(np.sign(np.sin(2 * np.pi * 220 * t)) * 0.8, 4, 6),
-        crush(np.sin(2 * np.pi * 880 * t) * np.exp(-t * 30), 3, 12),
-        hp(RNG.standard_normal(len(t)), 3000, sr) * np.exp(-t * 80) * 0.7,
-        None,                                         # buffer repeat of chunk 0
-        crush(np.sin(2 * np.pi * 1760 * t), 2, 4) * 0.5,
-        crush(np.sin(2 * np.pi * (440 + 2000 * t / t[-1]) * t), 5, 3) * 0.7,
-    ]
-    out = []
-    for c in chunks:
-        if c is None:
-            c = np.concatenate([chunks[0][: step // 2]] * 2)   # half-length stutter x2
-        g = np.ones(len(c))
-        g[-64:] = np.linspace(1, 0, 64)              # tiny declick per slice
-        out.append(c * g)
-    x = np.concatenate(out)
-    x = fade(x, sr, 0.0005, 0.005)
+def digital_glitch(sr=DD_SR, dur=0.75):
+    """One crunchy electronic hit: an FM zap that dives in pitch, crushed and driven."""
+    # Draw the same amount from the shared random stream as v1.0.0 did, so every
+    # other sample (and its dither) stays byte-identical.
+    RNG.standard_normal(int(sr * 60 / 120 / 4))
+    t = t_axis(dur, sr)
+    f = 70 + 1100 * np.exp(-t * 22)                  # fast pitch dive: zap -> growl
+    ph = 2 * np.pi * np.cumsum(f) / sr
+    idx = 3.5 * np.exp(-t * 6) + 0.8                 # FM brightness, decays but never clean
+    car = np.sin(ph + idx * np.sin(2.5 * ph))        # inharmonic 2.5:1 FM = metallic edge
+    sq = np.sign(np.sin(ph * 0.5)) * 0.35            # square sub-octave for weight
+    x = (car + sq) * np.exp(-t * 5.5) * (1 - np.exp(-t * 2000))
+    x = crush(x, 5, 5)                               # 5-bit, 6.4 kHz sample-and-hold crunch
+    x = np.tanh(3.0 * x)                             # hard drive
+    x = hp(x, 45, sr)
+    x = fade(x, sr, 0.0005, 0.08)
     return normalize(x, -2.0)
 
 

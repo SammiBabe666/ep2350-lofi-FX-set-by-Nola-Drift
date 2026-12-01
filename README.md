@@ -43,7 +43,7 @@ All audio is synthesized from scratch with the included script, so there is noth
 
 | White button | Sample | Playmode |
 |---|---|---|
-| 1 | Digital Glitch — 0.75 s, 16th-note artifact phrase at 120 BPM | one-shot |
+| 1 | Digital Glitch — 0.75 s crunchy electronic hit: crushed FM zap diving into a growl | one-shot |
 | 2 | Reverse Impact — swell into a hard stop | one-shot |
 | 3 | Sub Drop — clean 120 → 32 Hz drop | one-shot |
 | 4 | Noise Sweep — 200 Hz → 9 kHz filtered riser | one-shot |

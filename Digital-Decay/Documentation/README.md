@@ -14,7 +14,7 @@ Modern digital lo-fi, glitch and experimental processing. These are tools to tra
 
 | White | Sample | Mode |
 |---|---|---|
-| 1 | Digital Glitch (120 BPM 16ths) | one-shot |
+| 1 | Digital Glitch (crunchy electronic hit) | one-shot |
 | 2 | Reverse Impact | one-shot |
 | 3 | Sub Drop (120 → 32 Hz) | one-shot |
 | 4 | Noise Sweep (200 Hz → 9 kHz) | one-shot |
