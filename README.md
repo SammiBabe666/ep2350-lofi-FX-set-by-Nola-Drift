@@ -93,3 +93,7 @@ Designed and produced by **Nola Drift**.
 Samples, configurations and documentation are licensed **CC BY 4.0**: use them in your music, commercial releases included, and credit "Nola Drift" where you list credits. Scripts in `tools/` are MIT. See [LICENSE](LICENSE).
 
 Not affiliated with or endorsed by teenage engineering. EP-2350, TING and FX MIC are their trademarks.
+
+## Compliance
+
+Self-audited for intellectual property, licensing and trademark issues on 14 December 2026: see [COMPLIANCE_AUDIT.md](COMPLIANCE_AUDIT.md).
